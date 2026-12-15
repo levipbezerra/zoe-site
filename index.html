@@ -6,225 +6,227 @@
 <title>Zoé · Onde sua marca ganha vida.</title>
 <meta name="description" content="A Zoé é uma produtora e marca de estratégia digital que enxerga cada marca como um organismo vivo. Produção de conteúdo, gravação de eventos, estratégia e social media.">
 <meta property="og:title" content="Zoé · Onde sua marca ganha vida.">
-<meta property="og:description" content="Conteúdo vivo pra marcas com personalidade.">
+<meta property="og:description" content="Conteúdo. Estratégia. Marcas com vida.">
 <meta property="og:image" content="/assets/og.png">
-<meta name="theme-color" content="#212122">
+<meta name="theme-color" content="#F3F1EE">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/caveat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<a class="skip" href="#manifesto">Pular para o conteúdo</a>
+<a class="skip" href="#servicos">Pular para o conteúdo</a>
+
+<!-- ícones reutilizados -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-3M11 16V9M15 16v-5M19 16V5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 15.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A7.5 7.5 0 1 1 8.4 18.6z"/><path d="M9.3 9.2c.3 2.4 2.2 4.6 5.3 5.4l.9-1.3-1.6-.9-.7.7c-1.1-.4-2-1.3-2.4-2.4l.7-.7-.9-1.6z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"/></symbol>
+  </defs>
+</svg>
 
 <header class="nav">
-  <a class="nav-logo" href="#topo" aria-label="Zoé, voltar ao início"><img src="/assets/logo-claro.png" alt="Zoé" width="328" height="243"></a>
+  <a class="nav-logo" href="#topo" aria-label="Zoé, voltar ao início"><img src="/assets/logo-escuro.png" alt="Zoé" width="336" height="255"></a>
   <nav aria-label="Seções">
+    <a href="#topo" class="ativo">Início</a>
     <a href="#zoe">A Zoé</a>
     <a href="#visao">Visão e missão</a>
     <a href="#portfolio">Portfólio</a>
     <a href="#depoimentos">Depoimentos</a>
     <a href="#quem">Quem somos</a>
   </nav>
-  <a class="nav-cta" href="#contato">Fale com a gente</a>
+  <div class="nav-right">
+    <a class="pill-dark" href="#contato">Fale com a gente <svg class="ic"><use href="#i-arrow"/></svg></a>
+    <span class="nav-loc"><i></i>Fortaleza e remoto</span>
+  </div>
 </header>
 
 <main>
-  <!-- HERO: texto + colagem que se monta ao abrir -->
-  <section class="hero" id="topo">
+  <!-- HERO -->
+  <section class="hero wrap" id="topo">
     <div class="hero-type">
-      <p class="tarja">produtora e estratégia digital</p>
+      <p class="badge"><svg viewBox="0 0 24 24" class="bolt" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>produtora e estratégia digital</p>
       <h1>
-        <span class="l"><b>Conteúdo <u>vivo</u></b></span>
-        <span class="l"><b>pra marcas com</b></span>
-        <span class="l"><b><u>personalidade</u>.</b></span>
+        <span class="l">Conteúdo.</span>
+        <span class="l">Estratégia.</span>
+        <span class="l">Marcas com <em class="hl">vida</em>.</span>
       </h1>
-      <p class="sub">A Zoé enxerga cada marca como um organismo vivo: tem raiz, tem voz e precisa crescer. De Fortaleza para onde a sua precisar.</p>
+      <p class="sub">Produção de conteúdo, gravação de eventos, estratégia e social media para marcas que querem ser lembradas, e não só vistas. De Fortaleza para onde a sua marca estiver.</p>
       <div class="acts">
-        <a class="btn btn-p" href="#contato">Quero dar vida à minha marca</a>
-        <a class="btn btn-s" href="#portfolio">Ver o portfólio</a>
+        <a class="pill-dark big" href="#contato">Bora dar vida à sua marca <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="play" href="#portfolio"><span class="play-c" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>Ver o<br>portfólio</a>
       </div>
     </div>
 
-    <div class="stage" id="stage" aria-hidden="true">
-      <img class="el tira" src="/assets/papel-tira.webp" alt="">
-      <div class="el card"><img src="/assets/simbolo-amarelo.svg" alt=""></div>
-      <img class="el reticula" src="/assets/reticula.webp" alt="">
-      <figure class="el foto"><img src="/assets/foto-camera.jpg" alt=""></figure>
-      <div class="el papel"><span>onde sua marca<br>ganha vida.</span></div>
-      <img class="el pincel" src="/assets/pincel-amarelo.webp" alt="">
-      <img class="el pincel-rosa" src="/assets/pincel-rosa.webp" alt="">
+    <div class="hero-art" aria-hidden="true">
+      <svg class="scribble" viewBox="0 0 400 400" preserveAspectRatio="none"><path pathLength="1" d="M70 250 C110 150 170 120 250 110 C150 170 110 220 120 290 C190 190 260 150 330 150 C240 220 200 270 210 330 C260 260 300 230 350 230"/></svg>
+      <div class="hero-subject" id="hero-subject"><img src="/assets/simbolo.svg" alt=""></div>
+      <figure class="polaroid"><img src="/assets/foto-camera.jpg" alt=""></figure>
+
+      <p class="hand note-a">ideias<br>roteiro<br>câmera<br>vida</p>
+      <svg class="arrow arrow-a" viewBox="0 0 80 60"><path d="M6 6 C10 34 34 50 68 48 M58 40 L68 48 L57 55"/></svg>
+
+      <p class="hand note-b">Mesma<br>essência.<br>Marca mais<br>viva.</p>
+      <svg class="arrow smile" viewBox="0 0 40 30"><path d="M12 6v6M26 6v6M6 16c6 10 22 10 28 0"/></svg>
+
+      <div class="paper-note"><p class="hand">Conteúdo hoje.<br>Conexão<br><span class="ul">amanhã.</span></p><svg class="arrow" viewBox="0 0 40 30"><path d="M4 26L34 6M20 5h14v13"/></svg></div>
     </div>
   </section>
 
-  <!-- faixas correndo -->
-  <div class="ticker" aria-hidden="true">
-    <div class="mq mq-a"><div class="mq-row" data-mq>
-      <div class="mq-track"><span class="w">conteúdo vivo</span><i class="dot"></i><span class="w o">com personalidade</span><i class="dot"></i><span class="w">abundante</span><i class="dot"></i><span class="w o">com alma</span><i class="dot"></i><span class="w">onde sua marca ganha vida</span><i class="dot"></i></div>
-    </div></div>
-    <div class="mq mq-b"><div class="mq-row rev" data-mq>
-      <div class="mq-track"><span class="w">produção de conteúdo</span><i class="sl"></i><span class="w">gravação de eventos</span><i class="sl"></i><span class="w">estratégia digital</span><i class="sl"></i><span class="w">social media</span><i class="sl"></i><span class="w">de Fortaleza para o Brasil</span><i class="sl"></i></div>
-    </div></div>
-  </div>
-
-  <!-- manifesto sobre o ruído -->
-  <section class="motion" id="manifesto">
-    <img class="plate" src="/assets/glitch.webp" alt="" aria-hidden="true">
-    <div class="veil"></div>
-    <div class="wrap copy">
-      <h2 class="disp rv">A internet está saturada de conteúdo hiper-processado. A Zoé faz o <em>contrário</em>.</h2>
-      <p class="note rv">Produções frias e puramente transacionais viraram barulho. A gente acredita em conteúdo vivo, abundante e com personalidade, feito por gente e para gente.</p>
-    </div>
-    <ul class="rail" aria-label="O que a Zoé entrega">
-      <li class="rv"><b>vivo</b>conteúdo com alma</li>
-      <li class="rv"><b>abundante</b>constância de verdade</li>
-      <li class="rv"><b>único</b>com a sua personalidade</li>
+  <!-- SERVIÇOS -->
+  <section class="wrap" id="servicos">
+    <ul class="card-row rv">
+      <li><span class="ico"><svg class="ic"><use href="#i-cam"/></svg></span><h3>Produção de conteúdo</h3><p>Fotos e vídeos.<br>Com cara de gente.</p></li>
+      <li><span class="ico"><svg class="ic"><use href="#i-video"/></svg></span><h3>Gravação de eventos</h3><p>Casamentos, cultos.<br>Lançamentos.</p></li>
+      <li><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span><h3>Estratégia digital</h3><p>Posicionamento.<br>Linha editorial.</p></li>
+      <li><span class="ico"><svg class="ic"><use href="#i-phone"/></svg></span><h3>Social media</h3><p>Constância.<br>Personalidade.</p></li>
     </ul>
   </section>
 
-  <!-- o que é a zoé -->
-  <section class="zoe" id="zoe">
-    <div class="wrap grid">
-      <div class="shot rv-l" id="shot">
-        <div class="shot-bg"><img src="/assets/simbolo.svg" alt="Símbolo da Zoé: uma árvore com raízes dentro de uma fechadura"></div>
-        <svg class="lead" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path pathLength="1" d="M8 12 L30 12 L42 30"/>
-          <path pathLength="1" d="M94 34 L76 34 L62 44"/>
-          <path pathLength="1" d="M6 70 L26 70 L40 78"/>
-          <path pathLength="1" d="M94 86 L74 86 L60 80"/>
-        </svg>
-        <span class="tag t1">raiz</span>
-        <span class="tag t2">voz</span>
-        <span class="tag t3">história</span>
-        <span class="tag t4">crescimento</span>
+  <!-- A ZOÉ -->
+  <section class="zoe wrap" id="zoe">
+    <div class="zoe-head rv">
+      <h2>A Zoé resgata a <em class="hl">alma</em> da criação de conteúdo.</h2>
+      <p>Somos uma produtora e marca de estratégia digital. A internet está saturada de produções hiper-processadas, frias e puramente transacionais. A gente enxerga cada marca como um organismo vivo, com raiz, voz e história, e faz essa vida aparecer na tela.</p>
+    </div>
+
+    <div class="zoe-grid">
+      <div class="zoe-left">
+        <p class="hand note-c rv">marcas<br>ideias<br>pessoas<br>vida</p>
+        <svg class="squiggle" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 12c20-8 40 8 60 0s36-8 52 0M14 24c20-6 40 6 60 0"/></svg>
       </div>
-      <div>
-        <p class="tarja rv">a Zoé</p>
-        <h2 class="disp rv">Resgatamos a alma da criação de conteúdo.</h2>
-        <p class="rv">Somos uma produtora e marca de estratégia digital. Cada marca é tratada como um organismo vivo, e o nosso trabalho é fazer essa vida aparecer na tela: no roteiro, na câmera, no feed.</p>
-        <dl class="spec rv">
-          <div><dt>Produção de conteúdo</dt><dd>Fotos e vídeos com cara de gente, pensados para a voz da sua marca.</dd></div>
-          <div><dt>Gravação de eventos</dt><dd>Casamentos, cultos, lançamentos e encontros registrados com sensibilidade.</dd></div>
-          <div><dt>Estratégia digital</dt><dd>Posicionamento, linha editorial e calendário que fazem sentido para o seu negócio.</dd></div>
-          <div><dt>Social media</dt><dd>Planejamento, criação e publicação com constância e personalidade.</dd></div>
+
+      <div class="laptop-wrap rv" aria-hidden="true">
+        <div class="laptop">
+          <div class="screen">
+            <p>Conteúdo<br>bom<br>cria<br>conexão<br><b>de verdade.</b></p>
+            <figure class="mini-polaroid"><img src="/assets/foto-camera.jpg" alt=""></figure>
+            <img class="mini-key" src="/assets/simbolo-amarelo.svg" alt="">
+          </div>
+          <div class="base"></div>
+        </div>
+        <img class="laptop-paper" src="/assets/papel.webp" alt="">
+      </div>
+
+      <div class="zoe-right">
+        <dl class="facts rv">
+          <div><dt>4</dt><dd>frentes de<br>trabalho</dd></div>
+          <div><dt>1</dt><dd>olhar autoral<br>em cada marca</dd></div>
+          <div><dt>CE</dt><dd>de Fortaleza<br>para o Brasil</dd></div>
         </dl>
+        <div class="blob rv">
+          <svg class="blob-bg" viewBox="0 0 300 220" preserveAspectRatio="none" aria-hidden="true"><path d="M40 30 C110 -6 230 0 272 40 C306 76 298 160 250 190 C190 226 80 220 36 186 C-6 152 -4 64 40 30Z"/></svg>
+          <p class="hand">Conteúdo<br>que tem<br>vida.</p>
+          <span class="blob-line" aria-hidden="true"></span>
+        </div>
+        <p class="hand note-d rv">estratégia<br>criatividade<br>conexão</p>
+        <svg class="arrow arrow-d" viewBox="0 0 60 50" aria-hidden="true"><path d="M50 4 C54 26 40 40 14 42 M22 34 L14 42 L23 48"/></svg>
       </div>
     </div>
   </section>
 
-  <!-- visão e missão -->
-  <section class="visao" id="visao">
-    <p class="etimo" aria-hidden="true" lang="el">ζωή</p>
-    <div class="wrap">
-      <div class="head">
-        <p class="etimo-note rv">zoé, do grego: vida.</p>
-        <h2 class="disp rv">O que nos move como <em>criadoras</em></h2>
-      </div>
-      <div class="vm-grid">
-        <article class="vm rv">
-          <h3>Missão</h3>
-          <p>Dar vida a marcas reais com conteúdo que tem alma: verdadeiro, abundante e com personalidade. Cada projeto começa entendendo quem a marca é antes de decidir o que ela posta.</p>
-        </article>
-        <article class="vm rv">
-          <h3>Visão</h3>
-          <p>Ser referência, a partir de Fortaleza, em comunicação que cria conexão de verdade. Queremos que as pessoas reconheçam uma marca da Zoé pela vida que ela tem, e não por seguir a tendência da semana.</p>
-        </article>
-        <article class="vm rv">
-          <h3>No que acreditamos</h3>
-          <p>Comunicação é sobre gente. Acreditamos em propósito, em fé e em trabalho bem feito. Toda marca carrega uma história que merece ser contada com verdade.</p>
-        </article>
-      </div>
+  <!-- VISÃO E MISSÃO -->
+  <section class="visao wrap" id="visao">
+    <div class="visao-head">
+      <h2 class="rv">O que nos move como <em class="hl">criadoras</em></h2>
+      <p class="hand note-e rv">zoé = vida,<br>em grego</p>
+      <svg class="arrow arrow-e" viewBox="0 0 80 60" aria-hidden="true"><path d="M74 8 C60 40 36 50 8 44 M18 36 L8 44 L18 52"/></svg>
+    </div>
+    <ul class="card-row tall rv">
+      <li><span class="ico"><svg class="ic"><use href="#i-target"/></svg></span><h3>Missão</h3><p>Dar vida a marcas reais com conteúdo que tem alma: verdadeiro, abundante e com personalidade. Cada projeto começa entendendo quem a marca é antes de decidir o que ela posta.</p></li>
+      <li><span class="ico"><svg class="ic"><use href="#i-eye"/></svg></span><h3>Visão</h3><p>Ser referência, a partir de Fortaleza, em comunicação que cria conexão de verdade. Queremos que as pessoas reconheçam uma marca da Zoé pela vida que ela tem, e não por seguir a tendência da semana.</p></li>
+      <li><span class="ico"><svg class="ic"><use href="#i-heart"/></svg></span><h3>No que acreditamos</h3><p>Comunicação é sobre gente. Acreditamos em propósito, em fé e em trabalho bem feito. Toda marca carrega uma história que merece ser contada com verdade.</p></li>
+    </ul>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section class="portfolio wrap" id="portfolio">
+    <div class="sec-top">
+      <h2 class="rv">PORTFÓLIO</h2>
+      <p class="hand rv">bastidores, eventos<br>e conteúdos com vida</p>
+    </div>
+    <div class="port-grid" id="port-grid"></div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="depo wrap" id="depoimentos">
+    <div class="sec-top">
+      <h2 class="rv">Quem trabalhou com a <em class="hl">gente</em></h2>
+    </div>
+    <div class="depo-list" id="depo-list"></div>
+  </section>
+
+  <!-- QUEM -->
+  <section class="quem wrap" id="quem">
+    <div class="quem-art rv" aria-hidden="true">
+      <svg class="scribble" viewBox="0 0 400 400" preserveAspectRatio="none"><path pathLength="1" d="M60 300 C120 160 200 110 300 100 C190 180 140 240 150 320 C220 220 290 190 350 200"/></svg>
+      <div class="quem-photo" id="quem-photo"><img src="/assets/simbolo.svg" alt=""></div>
+    </div>
+    <div class="quem-text">
+      <p class="hand hello rv">prazer,</p>
+      <p class="sign rv">Victória Nunes</p>
+      <h2 class="rv">Quem está por trás de tudo isso</h2>
+      <p class="badge rv">criativo e lifestyle</p>
+      <p class="rv">Publicitária, criadora de conteúdo e fundadora da Zoé. Grava eventos, cria para marcas e escreve sobre comunicação com opinião, passando de Clarice Lispector a Silvio Santos sem pedir licença.</p>
+      <p class="rv">Cristã, de Fortaleza, real e nada perfeita. Acredita que comunicação boa tem propósito, e é com esse olhar que cuida de cada marca que chega na Zoé.</p>
+      <a class="link-ig rv" href="https://instagram.com/victorianunes03" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg>@victorianunes03</a>
     </div>
   </section>
 
-  <!-- portfólio -->
-  <section class="portfolio" id="portfolio">
-    <div class="wrap">
-      <div class="top">
-        <h2 class="disp rv">PORTFÓLIO</h2>
-        <p class="rv">Bastidores, eventos e conteúdos que ganharam vida com a Zoé.</p>
-      </div>
-      <div class="board" id="port-grid"></div>
+  <!-- CONTATO -->
+  <section class="contato wrap" id="contato">
+    <div class="contato-text">
+      <h2 class="rv">Transforme suas ideias em <em class="hl">vida</em>.</h2>
+      <p class="rv">Conta pra gente o que você tem em mente. Pode ser uma ideia ainda solta: a gente ajuda a dar forma.</p>
+      <p class="hand note-f rv">vamos<br>conversar?</p>
+      <ul class="social rv" id="canais"></ul>
     </div>
-  </section>
 
-  <!-- depoimentos -->
-  <section class="depo" id="depoimentos">
-    <div class="wrap">
-      <h2 class="disp rv">Quem trabalhou com a gente</h2>
-      <div class="depo-list" id="depo-list"></div>
-    </div>
-  </section>
-
-  <!-- quem está por trás -->
-  <section class="quem" id="quem">
-    <div class="wrap quem-grid">
-      <div class="quem-collage rv-l">
-        <img class="q-tira" src="/assets/papel-tira.webp" alt="" aria-hidden="true">
-        <div class="quem-photo" id="quem-photo"><img src="/assets/simbolo.svg" alt=""></div>
-        <img class="q-pincel" src="/assets/pincel-rosa.webp" alt="" aria-hidden="true">
-      </div>
-      <div>
-        <h2 class="disp rv">Quem está por trás de tudo isso</h2>
-        <p class="quem-name rv">Victória Nunes</p>
-        <p class="quem-tag rv">criativo e lifestyle</p>
-        <p class="rv">Publicitária, criadora de conteúdo e fundadora da Zoé. Grava eventos, cria para marcas e escreve sobre comunicação com opinião, passando de Clarice Lispector a Silvio Santos sem pedir licença.</p>
-        <p class="rv">Cristã, de Fortaleza, real e nada perfeita. Acredita que comunicação boa tem propósito, e é com esse olhar que cuida de cada marca que chega na Zoé.</p>
-        <p class="rv"><a class="btn btn-s" href="https://instagram.com/victorianunes03" target="_blank" rel="noopener">@victorianunes03</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- contato -->
-  <section class="contato" id="contato">
-    <img class="bg" src="/assets/papel.webp" alt="" aria-hidden="true">
-    <div class="inner">
-      <h2 class="disp rv">Bora dar vida à sua marca?</h2>
-      <p class="rv">Conta pra gente o que você tem em mente. Pode ser uma ideia ainda solta.</p>
-
-      <form id="form" class="form rv" novalidate>
-        <label>Seu nome<input name="nome" required minlength="2" maxlength="120" autocomplete="name"></label>
-        <label>E-mail<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
-        <label><span>WhatsApp <span class="opt">(opcional)</span></span><input name="whatsapp" type="tel" maxlength="40" autocomplete="tel"></label>
-        <label><span>Sua marca ou @ <span class="opt">(opcional)</span></span><input name="marca" maxlength="120"></label>
-        <label class="full">Do que você precisa?
-          <select name="servico">
-            <option>Produção de conteúdo</option>
-            <option>Gravação de evento</option>
-            <option>Estratégia digital</option>
-            <option>Social media</option>
-            <option selected>Ainda não sei</option>
-          </select>
-        </label>
-        <label class="full">Mensagem<textarea name="mensagem" required minlength="2" maxlength="3000" rows="5"></textarea></label>
-        <!-- campo-armadilha contra robôs -->
-        <label class="hp" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
-        <button class="btn btn-p full" type="submit">Enviar mensagem</button>
-        <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
-      </form>
-
-      <ul class="canais rv" id="canais"></ul>
-    </div>
+    <form id="form" class="form rv" novalidate>
+      <label>Seu nome<input name="nome" required minlength="2" maxlength="120" autocomplete="name"></label>
+      <label>E-mail<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label><span>WhatsApp <span class="opt">(opcional)</span></span><input name="whatsapp" type="tel" maxlength="40" autocomplete="tel"></label>
+      <label><span>Sua marca ou @ <span class="opt">(opcional)</span></span><input name="marca" maxlength="120"></label>
+      <label class="full">Do que você precisa?
+        <select name="servico">
+          <option>Produção de conteúdo</option>
+          <option>Gravação de evento</option>
+          <option>Estratégia digital</option>
+          <option>Social media</option>
+          <option selected>Ainda não sei</option>
+        </select>
+      </label>
+      <label class="full">Mensagem<textarea name="mensagem" required minlength="2" maxlength="3000" rows="5"></textarea></label>
+      <!-- campo-armadilha contra robôs -->
+      <label class="hp" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
+      <button class="brush-btn full" type="submit"><span>Enviar mensagem</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+      <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <img src="/assets/logo-claro.png" alt="Zoé, onde sua marca ganha vida." width="328" height="243">
-      </div>
-      <div>
-        <h4>Navegue</h4>
-        <a href="#zoe">A Zoé</a><a href="#visao">Visão e missão</a><a href="#portfolio">Portfólio</a><a href="#quem">Quem somos</a>
-      </div>
-      <div>
-        <h4>Fale com a gente</h4>
-        <div id="foot-canais"></div>
-      </div>
-    </div>
-    <p class="legal">© <span id="ano">2026</span> Zoé. Feito com vida em Fortaleza.</p>
+<footer class="foot wrap">
+  <div class="foot-sign">
+    <p class="sign">Zoé</p>
+    <p class="foot-label">vamos conversar</p>
+    <ul class="social" id="foot-canais"></ul>
   </div>
+  <p class="hand foot-mid">Onde sua marca<br>ganha <span class="ul">vida</span>.</p>
+  <div class="foot-cta">
+    <a class="brush-btn" href="#contato"><span>Bora criar algo vivo</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <p class="foot-loc"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Fortaleza <i>|</i> Remoto e presencial</p>
+  </div>
+  <p class="legal">© <span id="ano">2026</span> Zoé. Feito com vida em Fortaleza.</p>
 </footer>
 
 <script src="/script.js"></script>
