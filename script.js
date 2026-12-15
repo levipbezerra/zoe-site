@@ -29,28 +29,34 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const ig = `https://instagram.com/${ZOE.instagram}`;
 $("#ano").textContent = new Date().getFullYear();
 
-// --- Hero: a fechadura abre com a rolagem
-const hero = $(".hero"), stage = $(".hero-stage"), key = $(".hero-key"), text = $(".hero-text"), hint = $(".hero-hint");
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function frame() {
-  const total = hero.offsetHeight - innerHeight;
-  const p = reduce || total <= 0 ? 0 : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total));
-  const s = Math.pow(40, p * p * p); // cresce devagar e acelera no fim
-  const w = key.offsetWidth, h = key.offsetHeight;
-  // offsetLeft/Top ignoram o translate(-50%), então são o centro; a âncora fica no círculo da fechadura (35% da altura)
-  const ax = key.offsetLeft, ay = key.offsetTop - h * 0.5 + h * 0.35;
-  const kw = w * s, kh = h * s;
-  stage.style.setProperty("--kw", kw + "px");
-  stage.style.setProperty("--mx", ax - kw * 0.5 + "px");
-  stage.style.setProperty("--my", ay - kh * 0.35 + "px");
-  key.style.transform = `scale(${s})`;
-  key.style.opacity = Math.max(0, 1 - p * 2.2);
-  text.style.opacity = hint.style.opacity = Math.max(0, 1 - p * 3);
+// --- Abertura: título sobe e a colagem se monta
+requestAnimationFrame(() => requestAnimationFrame(() => { $(".hero").classList.add("go"); $("#stage").classList.add("go"); }));
+
+// --- Faixas: repete o conteúdo até cobrir a tela duas vezes, para o loop não ter buraco
+document.querySelectorAll("[data-mq]").forEach((row) => {
+  const track = row.querySelector(".mq-track");
+  for (let i = 0; i < 6 && row.scrollWidth < innerWidth * 2; i++) row.append(track.cloneNode(true));
+});
+
+// --- Revelar ao rolar (escalonado de 70 em 70 ms)
+const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+function reveal() {
+  document.querySelectorAll(".rv, .rv-l").forEach((el, i) => { el.style.setProperty("--d", (i % 4) * 70 + "ms"); io.observe(el); });
 }
+
+// --- Parallax do manifesto
+const plate = $(".motion .plate");
 let ticking = false;
-addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, { passive: true });
-addEventListener("resize", frame);
-frame();
+addEventListener("scroll", () => {
+  if (ticking || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    plate.style.transform = `translateY(${(plate.parentElement.getBoundingClientRect().top / innerHeight) * -46}px)`;
+    ticking = false;
+  });
+}, { passive: true });
 
 // --- Portfólio
 const pg = $("#port-grid");
@@ -59,16 +65,16 @@ pg.innerHTML = ZOE.portfolio.length
       const media = p.video
         ? `<video src="${esc(p.video)}" muted loop playsinline preload="metadata" aria-label="${esc(p.titulo)}"></video>`
         : `<img src="${esc(p.imagem)}" alt="${esc(p.titulo)}" loading="lazy">`;
-      const inner = `<div class="port-media">${media}</div><figcaption><strong>${esc(p.titulo)}</strong><span>${esc(p.tipo || "")}</span></figcaption>`;
-      return `<figure class="port-item">${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${inner}</a>` : inner}</figure>`;
+      const inner = `<div class="media">${media}</div><figcaption><strong>${esc(p.titulo)}</strong><span>${esc(p.tipo || "")}</span></figcaption>`;
+      return `<figure class="pc rv">${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${inner}</a>` : inner}</figure>`;
     }).join("")
-  : `<p class="empty">Os primeiros trabalhos da Zoé entram aqui em breve. Enquanto isso, os bastidores estão no <a href="${ig}" target="_blank" rel="noopener">@${ZOE.instagram}</a>.</p>`;
+  : `<div class="board-empty rv"><p class="papel-big"><span>Os primeiros trabalhos da Zoé entram aqui em breve. Enquanto isso, os bastidores estão no&nbsp;<a href="${ig}" target="_blank" rel="noopener">@${ZOE.instagram}</a>.</span></p><img src="/assets/pincel-amarelo.webp" alt="" aria-hidden="true"></div>`;
 pg.querySelectorAll("video").forEach((v) => { v.addEventListener("mouseenter", () => v.play()); v.addEventListener("mouseleave", () => v.pause()); });
 
 // --- Depoimentos
 $("#depo-list").innerHTML = ZOE.depoimentos.length
-  ? ZOE.depoimentos.map((d) => `<figure class="depo-item"><blockquote>“${esc(d.texto)}”</blockquote><figcaption>${esc(d.nome)}${d.marca ? `, ${esc(d.marca)}` : ""}</figcaption></figure>`).join("")
-  : `<p class="empty">Os depoimentos chegam junto com as primeiras marcas. Quer ser uma delas? <a href="#contato">Fale com a gente</a>.</p>`;
+  ? ZOE.depoimentos.map((d) => `<figure class="depo-item rv"><blockquote>“${esc(d.texto)}”</blockquote><figcaption>${esc(d.nome)}${d.marca ? `, ${esc(d.marca)}` : ""}</figcaption></figure>`).join("")
+  : `<p class="empty rv">Os depoimentos chegam junto com as primeiras marcas. Quer ser uma delas? <a href="#contato">Fale com a gente</a>.</p>`;
 
 // --- Foto da Victória dentro da fechadura
 if (ZOE.fotoVictoria) {
@@ -84,6 +90,9 @@ const canais = [
   ZOE.email && ["E-mail", ZOE.email, `mailto:${ZOE.email}`],
 ].filter(Boolean);
 $("#canais").innerHTML = canais.map(([n, t, h]) => `<li><span>${n}</span><a href="${esc(h)}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a></li>`).join("");
+$("#foot-canais").innerHTML = canais.map(([, t, h]) => `<a href="${esc(h)}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(t)}</a>`).join("");
+reveal(); // depois de montar portfólio e depoimentos
+
 function formatPhone(n) {
   const m = n.match(/^55(\d{2})(\d{4,5})(\d{4})$/);
   return m ? `(${m[1]}) ${m[2]}-${m[3]}` : n;
