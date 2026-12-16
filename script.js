@@ -24,18 +24,7 @@ for (const [id, src, alt] of [["#hero-subject", ZOE.fotoHero, "Victória Nunes"]
   el.innerHTML = `<img src="${esc(src)}" alt="${alt}">`;
 }
 
-// --- Portfólio
-const pg = $("#port-grid");
-pg.innerHTML = ZOE.portfolio.length
-  ? ZOE.portfolio.map((p) => {
-      const media = p.video
-        ? `<video src="${esc(p.video)}" muted loop playsinline preload="metadata" aria-label="${esc(p.titulo)}"></video>`
-        : `<img src="${esc(p.imagem)}" alt="${esc(p.titulo)}" loading="lazy">`;
-      const inner = `<div class="media">${media}</div><figcaption><strong>${esc(p.titulo)}</strong><span>${esc(p.tipo || "")}</span></figcaption>`;
-      return `<figure class="pc rv">${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${inner}</a>` : inner}</figure>`;
-    }).join("")
-  : `<div class="empty-note rv"><p class="hand">Os primeiros trabalhos da Zoé entram aqui em breve. Enquanto isso, os bastidores estão no <a href="${ig}" target="_blank" rel="noopener">@${ZOE.instagram}</a>.</p></div>`;
-pg.querySelectorAll("video").forEach((v) => { v.addEventListener("mouseenter", () => v.play()); v.addEventListener("mouseleave", () => v.pause()); });
+// --- Portfólio: montado por /galeria.js
 
 // --- Depoimentos
 $("#depo-list").innerHTML = ZOE.depoimentos.length

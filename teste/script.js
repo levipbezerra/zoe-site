@@ -37,18 +37,7 @@ addEventListener("resize", () => { fitSticky(); frame(); });
 // --- Cartões que viram: toque/clique alterna (no mouse, o hover já vira)
 document.querySelectorAll(".flip").forEach((b) => b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true")));
 
-// --- Portfólio
-const pg = $("#port-grid");
-pg.innerHTML = ZOE.portfolio.length
-  ? ZOE.portfolio.map((p) => {
-      const media = p.video
-        ? `<video src="${esc(p.video)}" muted loop playsinline preload="metadata" aria-label="${esc(p.titulo)}"></video>`
-        : `<img src="${esc(p.imagem)}" alt="${esc(p.titulo)}" loading="lazy">`;
-      const inner = `<div class="media">${media}</div><figcaption><strong>${esc(p.titulo)}</strong><span>${esc(p.tipo || "")}</span></figcaption>`;
-      return `<figure class="pc">${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${inner}</a>` : inner}</figure>`;
-    }).join("")
-  : `<p class="empty">Os primeiros trabalhos da Zoé entram aqui em breve. Enquanto isso, os bastidores estão no <a class="lnk-u" href="${ig}" target="_blank" rel="noopener">@${ZOE.instagram}</a>.</p>`;
-pg.querySelectorAll("video").forEach((v) => { v.addEventListener("mouseenter", () => v.play()); v.addEventListener("mouseleave", () => v.pause()); });
+// --- Portfólio: montado por /galeria.js
 
 // --- Depoimentos: um por vez, com Anterior / Próximo
 const dl = $("#depo-list"), prev = $("#depo-prev"), next = $("#depo-next");
