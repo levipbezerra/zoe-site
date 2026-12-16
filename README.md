@@ -2,7 +2,7 @@
 
 Site estático (HTML/CSS/JS, sem build). Publicado no Vercel.
 
-**Para editar contatos, portfólio, depoimentos e fotos (`fotoHero` na abertura e `fotoVictoria` em "Quem está por trás"; de preferência PNG recortado, sem fundo):** abra `script.js` e mexa só no bloco `ZOE` lá no topo.
+**Para editar contatos, portfólio, depoimentos e fotos (`fotoHero` na abertura e `fotoVictoria` em "Quem está por trás"; de preferência PNG recortado, sem fundo):** abra `config.js` e mexa só no bloco `ZOE` (vale para o site principal e para `/teste`).
 Imagens novas vão em `assets/` (ex.: `assets/portfolio/`).
 
 **Mensagens do formulário** caem na tabela `zoe_contatos` do Supabase (projeto "levipbezerra's Project").
