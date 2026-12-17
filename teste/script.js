@@ -42,7 +42,7 @@ document.querySelectorAll(".flip").forEach((b) => b.addEventListener("click", ()
 // --- Depoimentos: um por vez, com Anterior / Próximo
 const dl = $("#depo-list"), prev = $("#depo-prev"), next = $("#depo-next");
 const depos = ZOE.depoimentos.length
-  ? ZOE.depoimentos.map((d) => `<figure class="depo-item"><blockquote>“${esc(d.texto)}”</blockquote><figcaption>${esc(d.nome)}${d.marca ? `, ${esc(d.marca)}` : ""}</figcaption></figure>`)
+  ? ZOE.depoimentos.map((d) => `<figure class="depo-item msg"><figcaption>${esc(d.nome)}${d.marca ? `, ${esc(d.marca)}` : ""}</figcaption><blockquote>${esc(d.texto)}</blockquote><span class="msg-check" aria-hidden="true">✓✓</span></figure>`)
   : [`<figure class="depo-item"><blockquote>Os depoimentos chegam junto com as primeiras marcas.</blockquote><figcaption>Quer ser uma delas? <a class="lnk-u" href="#contato">Fale com a gente</a>.</figcaption></figure>`];
 dl.innerHTML = depos.join("");
 let di = 0;
