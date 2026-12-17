@@ -4,7 +4,8 @@
   const grid = document.querySelector("#port-grid");
   if (!grid) return;
   const e = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const isVideo = (src) => /\.(mp4|webm|mov)$/i.test(src);
+  const isDrive = (src) => src.startsWith("drive:"); // vídeo grande que fica no Drive (precisa estar compartilhado por link)
+  const isVideo = (src) => isDrive(src) || /\.(mp4|webm|mov)$/i.test(src);
   const poster = (src) => src.replace(/\.(mp4|webm|mov)$/i, ".jpg");
   const conta = (n, um, varios) => n ? `${n} ${n === 1 ? um : varios}` : "";
 
@@ -13,7 +14,7 @@
     return;
   }
 
-  grid.innerHTML = ZOE.portfolio.map((p, i) => {
+  const card = (p, i) => {
     const midias = p.midias || [p.capa];
     const v = midias.filter(isVideo).length, f = midias.length - v;
     const resumo = [conta(f, "foto", "fotos"), conta(v, "vídeo", "vídeos")].filter(Boolean).join(" e ");
@@ -21,6 +22,11 @@
       <div class="media"><img src="${e(p.capa)}" alt="" loading="lazy"></div>
       <figcaption><strong>${e(p.titulo)}</strong><span>${e(p.tipo || "")}${resumo ? ` · ${resumo}` : ""}</span></figcaption>
     </button></figure>`;
+  };
+  const grupos = [["eventos", "Cobertura de eventos", "Fotografia e storymaker"], ["conteudo", "Produção de conteúdo", "Vídeos, posts e resultados"]];
+  grid.innerHTML = grupos.map(([cat, titulo, sub]) => {
+    const itens = ZOE.portfolio.map((p, i) => [p, i]).filter(([p]) => p.categoria === cat);
+    return itens.length ? `<h3 class="port-cat"><span>${titulo}</span><small>${sub}</small></h3>${itens.map(([p, i]) => card(p, i)).join("")}` : "";
   }).join("");
 
   const dlg = document.createElement("dialog");
@@ -34,7 +40,9 @@
     if (!b) return;
     const p = ZOE.portfolio[b.dataset.i];
     dlg.innerHTML = `<div class="gal-head"><div><strong>${e(p.titulo)}</strong><span>${e(p.tipo || "")}</span></div><button type="button" class="gal-close" aria-label="Fechar galeria">Fechar ✕</button></div>
-      <div class="gal-list">${(p.midias || [p.capa]).map((src) => isVideo(src)
+      <div class="gal-list">${(p.midias || [p.capa]).map((src) => isDrive(src)
+        ? `<iframe src="https://drive.google.com/file/d/${e(src.slice(6))}/preview" allow="autoplay; fullscreen" loading="lazy" title="Vídeo de ${e(p.titulo)}"></iframe>`
+        : isVideo(src)
         ? `<video src="${e(src)}" poster="${e(poster(src))}" controls playsinline preload="none"></video>`
         : `<img src="${e(src)}" alt="${e(p.titulo)}" loading="lazy">`).join("")}</div>`;
     dlg.querySelector(".gal-close").onclick = () => dlg.close();

@@ -179,7 +179,7 @@ em.hl { font-style: italic; font-weight: 700; padding: 0 .04em .04em .08em; marg
 .quem-art .scribble { inset: 4%; width: 92%; height: 92%; }
 .quem-photo { position: absolute; left: 22%; top: 8%; width: 56%; aspect-ratio: 154 / 233; }
 .quem-photo.has-photo { left: 8%; top: 0; width: 84%; aspect-ratio: auto; }
-.quem-photo.has-photo img { filter: grayscale(1) contrast(1.06); }
+.quem-photo.has-photo img { rotate: -2deg; box-shadow: 0 24px 50px rgb(33 33 34 / .22); }
 .hello { font-size: 2rem; rotate: -4deg; margin-bottom: 14px; }
 .quem .sign { margin: 0 0 18px; line-height: 1.1; }
 .quem h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin-bottom: 16px; }

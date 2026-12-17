@@ -5,35 +5,53 @@ const ZOE = {
   instagram: "zoe.criative",
   whatsapp: "5598991118330", // só números com DDI e DDD
   email: "zoe.criativeagency@gmail.com",
-  fotoVictoria: "",        // ex.: "/assets/victoria.png" (de preferência recortada, sem fundo)
+  fotoVictoria: "/assets/victoria.webp",        // ex.: "/assets/victoria.png" (de preferência recortada, sem fundo)
   fotoHero: "",            // foto recortada (PNG sem fundo) para a abertura; vazio = símbolo da Zoé
 
-  // Um item por trabalho: capa + todas as fotos/vídeos (vídeo .mp4 usa a .jpg de mesmo nome como capa)
+  // Um item por trabalho: capa + todas as fotos/vídeos (vídeo .mp4 usa a .jpg de mesmo nome como capa; "drive:ID" mostra um vídeo do Drive compartilhado por link)
+  // categoria: "eventos" (Cobertura de eventos) ou "conteudo" (Produção de conteúdo)
   portfolio: [
     {
+      categoria: "eventos",
       titulo: "Revelação da gravidez", tipo: "Fotografia",
       capa: "/assets/portfolio/gravidez-1.webp",
       midias: ["/assets/portfolio/gravidez-1.webp", "/assets/portfolio/gravidez-2.webp", "/assets/portfolio/gravidez-3.webp", "/assets/portfolio/gravidez-4.webp", "/assets/portfolio/gravidez-5.webp"],
     },
     {
+      categoria: "eventos",
       titulo: "Casamento", tipo: "Storymaker e produção de conteúdo",
       capa: "/assets/portfolio/casamento-1.webp",
       midias: ["/assets/portfolio/casamento-1.webp", "/assets/portfolio/casamento-2.webp", "/assets/portfolio/casamento-3.webp", "/assets/portfolio/casamento-video-1.mp4", "/assets/portfolio/casamento-video-2.mp4"],
     },
     {
+      categoria: "eventos",
       titulo: "Chá revelação", tipo: "Fotografia",
       capa: "/assets/portfolio/cha-revelacao-1.webp",
       midias: ["/assets/portfolio/cha-revelacao-1.webp", "/assets/portfolio/cha-revelacao-2.webp", "/assets/portfolio/cha-revelacao-3.webp", "/assets/portfolio/cha-revelacao-4.webp"],
     },
     {
+      categoria: "eventos",
       titulo: "Chá de bênçãos", tipo: "Storymaker e fotografia",
       capa: "/assets/portfolio/cha-bencaos-1.webp",
       midias: ["/assets/portfolio/cha-bencaos-1.webp", "/assets/portfolio/cha-bencaos-2.webp", "/assets/portfolio/cha-bencaos-3.webp"],
     },
     {
+      categoria: "eventos",
       titulo: "Para cerimonial", tipo: "Fotografia",
       capa: "/assets/portfolio/cerimonial-3.webp",
       midias: ["/assets/portfolio/cerimonial-3.webp", "/assets/portfolio/cerimonial-2.webp", "/assets/portfolio/cerimonial-1.webp"],
+    },
+    {
+      categoria: "conteudo",
+      titulo: "Clínica de estética", tipo: "Posts de captação e vídeo",
+      capa: "/assets/portfolio/estetica-1.webp",
+      midias: ["/assets/portfolio/estetica-1.webp", "/assets/portfolio/estetica-2.webp", "/assets/portfolio/estetica-3.webp", "/assets/portfolio/estetica-4.webp", "/assets/portfolio/estetica-5.webp", "drive:1R5Z-O0pbkJqD6-TxpnO7Uo-ZuorM3i76"],
+    },
+    {
+      categoria: "conteudo",
+      titulo: "Esportes", tipo: "Vídeos e resultados",
+      capa: "/assets/portfolio/esportes-resultado-1.webp",
+      midias: ["/assets/portfolio/esportes-resultado-1.webp", "/assets/portfolio/esportes-resultado-2.webp", "/assets/portfolio/esportes-resultados.mp4", "drive:1ke5cv9AMiTzOsij_o6HWSAVXzOXxD-Oj", "drive:1Z4w-wbj5lqHFH83aoxavuGt2fE-b2idm", "drive:12oTgFxamV_niRHlxdKXp4lx8QmhvvIFN", "drive:1tH4l4HwoT4RC-yiF9i5_JqpfKjfcmdhn", "drive:1GZ2XfsaBkXtHb9W-bO63Hd9ZYh0N6H6w", "drive:1V9yJEnnWBsWcP-49rjzv2hbovqJ0rLXP"],
     },
   ],
 

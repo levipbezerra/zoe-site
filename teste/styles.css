@@ -174,7 +174,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: clamp(18px, 2.4vw, 36
 /* 7. quem */
 .quem-photo { width: min(100%, 420px); aspect-ratio: 154 / 233; background: var(--grafite); display: grid; place-items: center; -webkit-mask: url("/assets/fechadura.svg") center / contain no-repeat; mask: url("/assets/fechadura.svg") center / contain no-repeat; }
 .quem-photo img { width: 74%; }
-.quem-photo.has-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
+.quem-photo.has-photo { -webkit-mask: none; mask: none; background: none; aspect-ratio: auto; }
+.quem-photo.has-photo img { width: 100%; rotate: -2deg; box-shadow: 0 24px 50px rgb(0 0 0 / .25); }
 #quem .small { margin-bottom: 14px; }
 .smile { display: inline-block; width: .42em; height: .42em; margin-left: .12em; vertical-align: top; stroke-width: 3; color: var(--grafite); }
 
