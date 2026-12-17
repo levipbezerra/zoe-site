@@ -19,3 +19,4 @@
 .port-cat { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 28px 0 0; padding-top: 14px; border-top: 2px solid currentColor; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.05; }
 .port-cat:first-child { margin-top: 0; }
 .port-cat small { font-size: .95rem; font-weight: 400; opacity: .7; }
+.pc .media img.sem-capa { object-fit: contain; padding: 22%; background: #212122; }

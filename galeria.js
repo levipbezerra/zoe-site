@@ -19,7 +19,7 @@
     const v = midias.filter(isVideo).length, f = midias.length - v;
     const resumo = [conta(f, "foto", "fotos"), conta(v, "vídeo", "vídeos")].filter(Boolean).join(" e ");
     return `<figure class="pc rv"><button class="pc-open" type="button" data-i="${i}" aria-label="Abrir ${e(p.titulo)}: ${resumo}">
-      <div class="media"><img src="${e(p.capa)}" alt="" loading="lazy"></div>
+      <div class="media"><img src="${e(p.capa)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='/assets/simbolo-amarelo.svg';this.classList.add('sem-capa')"></div>
       <figcaption><strong>${e(p.titulo)}</strong><span>${e(p.tipo || "")}${resumo ? ` · ${resumo}` : ""}</span></figcaption>
     </button></figure>`;
   };
