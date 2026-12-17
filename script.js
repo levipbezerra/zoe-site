@@ -1,53 +1,80 @@
-// Os dados editáveis (contatos, portfólio, depoimentos, fotos) ficam em /config.js
+// Site da Zoé. Os dados editáveis ficam em /config.js
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ig = `https://instagram.com/${ZOE.instagram}`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("#ano").textContent = new Date().getFullYear();
 
-// --- Abertura: textos sobem, o risco amarelo se desenha e as anotações aparecem
-requestAnimationFrame(() => requestAnimationFrame(() => $(".hero").classList.add("go")));
-
-// --- Revelar ao rolar (escalonado de 70 em 70 ms)
-const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
-function reveal() {
-  document.querySelectorAll(".rv").forEach((el, i) => { el.style.setProperty("--d", (i % 4) * 70 + "ms"); io.observe(el); });
+// --- Camadas: cada seção gruda; a próxima entra por cima inclinada (translateX 8.61% + 15deg → nada)
+const layers = [...document.querySelectorAll(".layer")];
+const head = $(".head");
+function fitSticky() {
+  // seção mais alta que a tela gruda pelo pé, para o conteúdo inteiro passar antes da próxima cobrir
+  layers.forEach((l) => (l.style.top = Math.min(0, innerHeight - l.offsetHeight) + "px"));
 }
-
-// --- Fotos recortadas (quando houver)
-for (const [id, src, alt] of [["#hero-subject", ZOE.fotoHero, "Victória Nunes"], ["#quem-photo", ZOE.fotoVictoria, "Victória Nunes"]]) {
-  if (!src) continue;
-  const el = $(id);
-  el.classList.add("has-photo");
-  el.innerHTML = `<img src="${esc(src)}" alt="${alt}">`;
+function frame() {
+  let atual = layers[0];
+  layers.forEach((l, i) => {
+    const top = l.getBoundingClientRect().top;
+    if (top <= 40) atual = l;
+    if (i === 0 || reduce) return;
+    const p = Math.min(1, Math.max(0, 1 - top / innerHeight)); // 0 = embaixo da tela, 1 = encostou no topo
+    const k = 1 - p;
+    l.style.transform = k > 0.001 ? `translateX(${8.61 * k}%) rotate(${15 * k}deg)` : "";
+  });
+  const cs = getComputedStyle(atual);
+  head.dataset.theme = atual.dataset.theme;
+  head.style.setProperty("--h-bg", cs.backgroundColor);
+  head.style.setProperty("--h-tx", cs.color);
+  head.style.setProperty("--h-line", cs.getPropertyValue("--line"));
+  head.style.setProperty("--h-hov", cs.getPropertyValue("--hov"));
 }
+let ticking = false;
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, { passive: true });
+addEventListener("resize", () => { fitSticky(); frame(); });
+
+// --- Cartões que viram: toque/clique alterna (no mouse, o hover já vira)
+document.querySelectorAll(".flip").forEach((b) => b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true")));
 
 // --- Portfólio: montado por /galeria.js
 
-// --- Depoimentos
-$("#depo-list").innerHTML = ZOE.depoimentos.length
-  ? ZOE.depoimentos.map((d) => `<figure class="depo-item rv"><blockquote>“${esc(d.texto)}”</blockquote><figcaption>${esc(d.nome)}${d.marca ? `, ${esc(d.marca)}` : ""}</figcaption></figure>`).join("")
-  : `<div class="empty-note rv"><p class="hand">Os depoimentos chegam junto com as primeiras marcas. Quer ser uma delas? <a href="#contato">Fale com a gente</a>.</p></div>`;
+// --- Depoimentos: um por vez, com Anterior / Próximo
+const dl = $("#depo-list"), prev = $("#depo-prev"), next = $("#depo-next");
+const depos = ZOE.depoimentos.length
+  ? ZOE.depoimentos.map((d) => `<figure class="depo-item msg"><figcaption>${esc(d.nome)}${d.marca ? `, ${esc(d.marca)}` : ""}</figcaption><blockquote>${esc(d.texto)}</blockquote><span class="msg-check" aria-hidden="true">✓✓</span></figure>`)
+  : [`<figure class="depo-item"><blockquote>Os depoimentos chegam junto com as primeiras marcas.</blockquote><figcaption>Quer ser uma delas? <a class="lnk-u" href="#contato">Fale com a gente</a>.</figcaption></figure>`];
+dl.innerHTML = depos.join("");
+let di = 0;
+function showDepo() {
+  dl.querySelectorAll(".depo-item").forEach((el, i) => el.classList.toggle("on", i === di));
+  prev.disabled = di === 0;
+  next.disabled = di === depos.length - 1;
+}
+prev.onclick = () => { di = Math.max(0, di - 1); showDepo(); };
+next.onclick = () => { di = Math.min(depos.length - 1, di + 1); showDepo(); };
+showDepo();
 
-// --- Canais diretos (só aparecem os preenchidos)
+// --- Foto da Victória dentro da fechadura
+if (ZOE.fotoVictoria) {
+  const ph = $("#quem-photo");
+  ph.classList.add("has-photo");
+  ph.innerHTML = `<img src="${esc(ZOE.fotoVictoria)}" alt="Victória Nunes">`;
+}
+
+// --- Canais (só aparecem os preenchidos)
+function formatPhone(n) {
+  const m = n.match(/^55(\d{2})(\d{4,5})(\d{4})$/);
+  return m ? `(${m[1]}) ${m[2]}-${m[3]}` : n;
+}
 const canais = [
   ["i-insta", `@${ZOE.instagram}`, ig],
   ZOE.whatsapp && ["i-whats", formatPhone(ZOE.whatsapp), `https://wa.me/${ZOE.whatsapp}?text=${encodeURIComponent("Oi, Zoé! Vim pelo site.")}`],
   ZOE.email && ["i-mail", ZOE.email, `mailto:${ZOE.email}`],
 ].filter(Boolean);
-const canal = ([icon, t, h], comTexto) => `<li><a href="${esc(h)}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""} aria-label="${esc(t)}"><span class="circ"><svg class="ic"><use href="#${icon}"/></svg></span>${comTexto ? `<span class="txt">${esc(t)}</span>` : ""}</a></li>`;
-$("#canais").innerHTML = canais.map((c) => canal(c, true)).join("");
-$("#foot-canais").innerHTML = canais.map((c) => canal(c, false)).join("");
-reveal(); // depois de montar portfólio e depoimentos
+$("#canais").innerHTML = canais.map(([icon, t, h]) => `<li><a href="${esc(h)}"${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}><svg class="ic"><use href="#${icon}"/></svg>${esc(t)}</a></li>`).join("");
 
-function formatPhone(n) {
-  const m = n.match(/^55(\d{2})(\d{4,5})(\d{4})$/);
-  return m ? `(${m[1]}) ${m[2]}-${m[3]}` : n;
-}
-
-// --- Formulário → Supabase
+// --- Formulário → Supabase (mesma tabela do site principal)
 const form = $("#form"), status = $("#form-status");
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -63,8 +90,7 @@ form.addEventListener("submit", async (e) => {
   if (!ok) { status.textContent = "Preencha nome, um e-mail válido e a mensagem."; form.querySelector('[aria-invalid="true"]').focus(); return; }
   for (const k in data) data[k] = data[k].trim() || null;
 
-  const btn = form.querySelector("button");
-  const label = btn.querySelector("span");
+  const btn = form.querySelector("button"), label = btn.querySelector("span");
   btn.disabled = true; label.textContent = "Enviando…"; status.textContent = "";
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/zoe_contatos`, {
@@ -76,8 +102,12 @@ form.addEventListener("submit", async (e) => {
     form.reset();
     status.textContent = "Mensagem enviada. Logo a gente te responde.";
   } catch {
-    status.innerHTML = `Não foi possível enviar agora. Tente de novo ou fale pelo Instagram <a href="${ig}" target="_blank" rel="noopener">@${ZOE.instagram}</a>.`;
+    status.innerHTML = `Não foi possível enviar agora. Tente de novo ou fale pelo Instagram <a class="lnk-u" href="${ig}" target="_blank" rel="noopener">@${ZOE.instagram}</a>.`;
   } finally {
     btn.disabled = false; label.textContent = "Enviar mensagem";
   }
 });
+
+fitSticky();
+frame();
+addEventListener("load", () => { fitSticky(); frame(); }); // imagens podem mudar a altura das seções

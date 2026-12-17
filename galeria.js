@@ -1,5 +1,5 @@
 // Portfólio: um cartão por trabalho; ao clicar, abre a galeria com todas as fotos e vídeos.
-// Os trabalhos ficam em /config.js (ZOE.portfolio). Usado pelo site principal e por /teste.
+// Os trabalhos ficam em /config.js (ZOE.portfolio). Usado pelo site e pela versão anterior (/anterior).
 (() => {
   const grid = document.querySelector("#port-grid");
   if (!grid) return;
