@@ -57,7 +57,9 @@ const ZOE = {
 
   // { texto, nome, marca }
   depoimentos: [
-    // { texto: "…", nome: "Nome da cliente", marca: "@marca" },
+    { texto: "Superou minhas expectativas, além de super prestativa soube traduzir muito bem o que eu queria para o meu casamento", nome: "Ariadna" },
+    { texto: "Desde que descobrimos nossa gravidez chamamos a zoé para registrar esse momento único e cada detalhe e fase desse momento tem sido registrado por ela desde então.", nome: "Morgana e Davi" },
+    { texto: "É muito bom poder encontrar profissionais que saibam captar a essência da marca. E no seguimento de esportes não é qualquer um que consegue isso. Só tenho a agradecer, principalmente pela leveza e atenção em cada detalhe.", nome: "Diego Brasil BJJ" },
   ],
 };
 
